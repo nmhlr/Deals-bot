@@ -7,6 +7,7 @@ FEEDS = [
 ]
 KEYWORDS = ["erreur de prix", "erreur prix", "bug de prix", "bug prix", "price error", "prix erroné", "erreur"]
 MIN_DISCOUNT = 70  # alerte si "-70%" ou plus dans le titre
+EXCLUDE = ["fidélité", "fidelite", "cagnotte", "carte carrefour", "waaoh", "ticket leclerc"]
 SEEN_FILE = "seen.json"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; PriceErrorBot/1.0)"}
 
@@ -17,6 +18,8 @@ def fetch(url):
 
 def is_interesting(text):
     t = text.lower()
+    if any(x in t for x in EXCLUDE):
+        return False
     if any(k in t for k in KEYWORDS):
         return True
     for m in re.findall(r"-\s?(\d{2,3})\s?%", t):
